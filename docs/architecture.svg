@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="623" height="1188" viewBox="0 0 623 1188" role="img" aria-labelledby="title description">
+  <title id="title">A currency tool for AI agents · Architecture and data flow</title>
+  <desc id="description">User query → RuleBasedParser swap for an LLM in prod. RuleBasedParser swap for an LLM in prod → Agent (amount, from, to). Agent → ToolRegistry. ToolRegistry → CurrencyConverterTool. CurrencyConverterTool → CurrencyConversionInput pydantic validation. CurrencyConversionInput pydantic validation → _run (valid). CurrencyConversionInput pydantic validation → ToolError (invalid). _run → exchangerate-api.com (EXCHANGE_RATE_API_KEY set). _run → Offline indicative table (no key). exchangerate-api.com → Formatted answer. Offline indicative table → Formatted answer.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-play" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M19 14v20l15-10z"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="621" height="1186" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M373,68.23 C373,78.28 373,89.57 373,100.52" class="edge-bg"/><path d="M373,68.23 C373,78.28 373,89.57 373,100.52" class="edge"/><polygon class="arrow" points="376.61,100.36 373,110.66 369.4,100.36"/></g>
+    <g class="gray"><path d="M373,191.29 C373,212.18 373,238.43 373,260.75" class="edge-bg"/><path d="M373,191.29 C373,212.18 373,238.43 373,260.75" class="edge"/><polygon class="arrow" points="376.61,260.51 373,270.81 369.4,260.51"/></g>
+    <g class="gray"><path d="M373,343.31 C373,353.45 373,364.79 373,375.67" class="edge-bg"/><path d="M373,343.31 C373,353.45 373,364.79 373,375.67" class="edge"/><polygon class="arrow" points="376.61,375.33 373,385.63 369.4,375.33"/></g>
+    <g class="gray"><path d="M373,458.3 C373,468.44 373,479.79 373,490.67" class="edge-bg"/><path d="M373,458.3 C373,468.44 373,479.79 373,490.67" class="edge"/><polygon class="arrow" points="376.61,490.33 373,500.63 369.4,490.33"/></g>
+    <g class="gray"><path d="M373,573.22 C373,583.28 373,594.56 373,605.51" class="edge-bg"/><path d="M373,573.22 C373,583.28 373,594.56 373,605.51" class="edge"/><polygon class="arrow" points="376.61,605.36 373,615.66 369.4,605.36"/></g>
+    <g class="green"><path d="M351.46,696.29 C339.04,717.77 323.34,744.93 310.22,767.64" class="edge-bg"/><path d="M351.46,696.29 C339.04,717.77 323.34,744.93 310.22,767.64" class="edge"/><polygon class="arrow" points="313.47,769.22 305.2,776.33 307.23,765.61"/></g>
+    <g class="red"><path d="M395.58,696.39 C400.05,703.87 404.69,711.68 409,719.01 418.32,734.89 428.41,752.36 437.31,767.89" class="edge-bg"/><path d="M395.58,696.39 C400.05,703.87 404.69,711.68 409,719.01 418.32,734.89 428.41,752.36 437.31,767.89" class="edge"/><polygon class="arrow" points="440.22,765.71 442.21,776.44 433.96,769.29"/></g>
+    <g class="gray"><path d="M210.75,833.89 C191.03,842.27 171.46,854.19 158,871.01 142.92,889.85 136.87,915.9 134.73,938.44" class="edge-bg"/><path d="M210.75,833.89 C191.03,842.27 171.46,854.19 158,871.01 142.92,889.85 136.87,915.9 134.73,938.44" class="edge"/><polygon class="arrow" points="138.33,938.66 134.08,948.71 131.13,938.2"/></g>
+    <g class="red"><path d="M357.23,841.71 C371.2,849.45 384.67,859.11 395,871.01 411.47,889.96 421.05,916.17 426.6,938.78" class="edge-bg"/><path d="M357.23,841.71 C371.2,849.45 384.67,859.11 395,871.01 411.47,889.96 421.05,916.17 426.6,938.78" class="edge"/><polygon class="arrow" points="430.11,937.97 428.78,948.8 423.07,939.51"/></g>
+    <g class="gray"><path d="M178.9,1021.3 C194.52,1033.14 212.32,1046.64 228.77,1059.12" class="edge-bg"/><path d="M178.9,1021.3 C194.52,1033.14 212.32,1046.64 228.77,1059.12" class="edge"/><polygon class="arrow" points="230.74,1056.08 236.76,1065.18 226.38,1061.83"/></g>
+    <g class="gray"><path d="M389.81,1021.3 C374.08,1033.14 356.16,1046.64 339.6,1059.12" class="edge-bg"/><path d="M389.81,1021.3 C374.08,1033.14 356.16,1046.64 339.6,1059.12" class="edge"/><polygon class="arrow" points="341.94,1061.87 331.54,1065.19 337.6,1056.11"/></g>
+    <g class="ink"><rect class="node" x="288" y="0" width="170" height="68" rx="14"/><circle class="well" cx="319" cy="34" r="20"/><use xlink:href="#i-search" transform="translate(305.8,20.8) scale(.55)"/><text x="394" y="40" class="main">User query</text></g>
+    <g class="blue"><rect class="node" x="229.5" y="115.01" width="287" height="76" rx="14"/><circle class="well" cx="260.5" cy="153.01" r="20"/><use xlink:href="#i-filter" transform="translate(247.3,139.81) scale(.55)"/><text x="394" y="147.51" class="main">RuleBasedParser</text><text x="394" y="170.51" class="sub">swap for an LLM in prod</text></g>
+    <g class="violet"><rect class="node" x="300" y="275.01" width="146" height="68" rx="14"/><circle class="well" cx="331" cy="309.01" r="20"/><use xlink:href="#i-chip" transform="translate(317.8,295.81) scale(.55)"/><text x="394" y="315.01" class="main">Agent</text></g>
+    <g class="green"><rect class="node" x="280" y="390.01" width="186" height="68" rx="14"/><circle class="well" cx="311" cy="424.01" r="20"/><use xlink:href="#i-db" transform="translate(297.8,410.81) scale(.55)"/><text x="394" y="430.01" class="main">ToolRegistry</text></g>
+    <g class="blue"><rect class="node" x="234" y="505.01" width="278" height="68" rx="14"/><circle class="well" cx="265" cy="539.01" r="20"/><use xlink:href="#i-doc" transform="translate(251.8,525.81) scale(.55)"/><text x="394" y="545.01" class="main">CurrencyConverterTool</text></g>
+    <g class="amber"><rect class="node" x="224.5" y="620.01" width="297" height="76" rx="14"/><circle class="well" cx="255.5" cy="658.01" r="20"/><use xlink:href="#i-split" transform="translate(242.3,644.81) scale(.55)"/><text x="394" y="652.51" class="main">CurrencyConversionInput</text><text x="394" y="675.51" class="sub">pydantic validation</text></g>
+    <g class="blue"><rect class="node" x="211" y="780.01" width="146" height="68" rx="14"/><circle class="well" cx="242" cy="814.01" r="20"/><use xlink:href="#i-play" transform="translate(228.8,800.81) scale(.55)"/><text x="305" y="820.01" class="main">_run</text></g>
+    <g class="green"><rect class="node" x="384" y="780.01" width="158" height="68" rx="14"/><circle class="well" cx="415" cy="814.01" r="20"/><use xlink:href="#i-check" transform="translate(401.8,800.81) scale(.55)"/><text x="484" y="820.01" class="main">ToolError</text></g>
+    <g class="blue"><rect class="node" x="0" y="953" width="270" height="68" rx="14"/><circle class="well" cx="31" cy="987" r="20"/><use xlink:href="#i-send" transform="translate(17.8,973.8) scale(.55)"/><text x="156" y="993" class="main">exchangerate-api.com</text></g>
+    <g class="green"><rect class="node" x="297.5" y="953" width="273" height="68" rx="14"/><circle class="well" cx="328.5" cy="987" r="20"/><use xlink:href="#i-grid" transform="translate(315.3,973.8) scale(.55)"/><text x="455" y="993" class="main">Offline indicative table</text></g>
+    <g class="green"><rect class="node" x="167.5" y="1068" width="233" height="68" rx="14"/><circle class="well" cx="198.5" cy="1102" r="20"/><use xlink:href="#i-check" transform="translate(185.3,1088.8) scale(.55)"/><text x="305" y="1108" class="main">Formatted answer</text></g>
+    <g class="gray"><rect class="pill" x="377" y="218.02" width="154" height="30" rx="10"/><text x="454" y="238.62" class="badge">amount, from, to</text></g>
+    <g class="green"><rect class="pill" x="340.47" y="723.01" width="59" height="30" rx="10"/><text x="369.97" y="743.61" class="badge">valid</text></g>
+    <g class="red"><rect class="pill" x="433.95" y="723.01" width="73" height="30" rx="10"/><text x="470.45" y="743.61" class="badge">invalid</text></g>
+    <g class="gray"><rect class="pill" x="162" y="875.01" width="227" height="51" rx="10"/><text x="275.5" y="895.61" class="badge">EXCHANGE_RATE_API_KEY</text><text x="275.5" y="916.61" class="badge">set</text></g>
+    <g class="red"><rect class="pill" x="428.02" y="885.51" width="74" height="30" rx="10"/><text x="465.02" y="906.11" class="badge">no key</text></g>
+  </g>
+</svg>

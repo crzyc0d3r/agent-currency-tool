@@ -1,4 +1,4 @@
-# agent-currency-tool
+# A currency tool for AI agents
 
 A minimal, runnable demonstration of **building custom tools for AI agents**.
 
@@ -33,20 +33,7 @@ offline here so the demo needs no API keys.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U[User query] --> P[RuleBasedParser<br/>swap for an LLM in prod]
-    P -->|amount, from, to| A[Agent]
-    A --> R[ToolRegistry]
-    R --> T[CurrencyConverterTool]
-    T --> S{{CurrencyConversionInput<br/>pydantic validation}}
-    S -->|valid| RUN[_run]
-    S -->|invalid| ERR[ToolError]
-    RUN -->|EXCHANGE_RATE_API_KEY set| API[exchangerate-api.com]
-    RUN -->|no key| OFF[Offline indicative table]
-    API --> ANS[Formatted answer]
-    OFF --> ANS
-```
+![A currency tool for AI agents · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
